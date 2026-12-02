@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { answerCoach, FIXED_REFUSAL } from "./coach/coach.js";
 import { COACH_LLM_ENABLED } from "./coach/llm-adapter.js";
-import { formatWhen, outcomeSentence } from "./signal-card.js";
+import { formatWhen, outcomeSentence, publishable } from "./signal-card.js";
 import { awardsEarned, levelFromAwardCount, stateForAwards } from "./niva.js";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
@@ -52,7 +52,7 @@ for (const [path, text] of texts) {
   }
   const sentences = text.split(/(?<=[.!?;])\s+/);
   for (const sentence of sentences) {
-    if (/\bvinst\b/i.test(sentence) && !/\b(risk|förlust)\b/i.test(sentence)) {
+    if (/\b(vinst\w*|avkastning\w*)\b/i.test(sentence) && !/\b(risk\w*|förlust\w*|förlora\w*)\b/i.test(sentence)) {
       failures.push(`${path}: «vinst» utan risk eller förlust i samma mening`);
     }
   }
@@ -79,6 +79,16 @@ mustInclude("coach/index.html", "Varför svarar Robban så här?");
 mustInclude("coach/index.html", "Om Robban");
 mustInclude("coach/index.html", "Nästa nivå låses upp med nästa utmärkelse");
 mustInclude("coach/llm-adapter.js", "COACH_LLM_ENABLED = false");
+
+for (const [path, text] of texts) {
+  if (/[\\/]extra[\\/]extra\.js$/.test(path) && /signal/i.test(text)) {
+    failures.push(`${path}: extra får aldrig innehålla signaler eller signalunderlag`);
+  }
+}
+
+for (const signal of JSON.parse(readFileSync(join(root, "data/signaler.json"), "utf8")).signals || []) {
+  if (!publishable(signal)) failures.push("data/signaler.json: signal saknar MAR-fält och får inte publiceras");
+}
 
 const data = JSON.parse(readFileSync(join(root, "data/signaler.json"), "utf8"));
 if (!Array.isArray(data.signals) || data.signals.length !== 0) {

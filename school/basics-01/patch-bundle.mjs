@@ -147,8 +147,8 @@ once(
 
 once(
   "compound-sv-clip",
-  "topics:[`Ränta på ränta`,`Tid`,`Återinvestering`,`Video`,`Quiz`],youtubeUrlSv:`https://www.youtube.com/watch?v=za1Q4ZWRiWg`,youtubeTitleSv:`YouTube · Accountant Explains: The 8th Wonder – Compound Interest (engelska)`,youtubeUrlEn:`https://www.youtube.com/watch?v=za1Q4ZWRiWg`",
   "topics:[`Ränta på ränta`,`Tid`,`Återinvestering`,`Video`,`Quiz`],youtubeUrlSv:`https://www.youtube.com/watch?v=MvNGY5UzdF4`,youtubeTitleSv:`YouTube · Nordnet Academy: Vad är ränta på ränta-effekten?`,youtubeUrlEn:`https://www.youtube.com/watch?v=za1Q4ZWRiWg`",
+  "topics:[`Ränta på ränta`,`Tid`,`Återinvestering`,`Video`,`Quiz`],youtubeUrlSv:`https://www.youtube.com/watch?v=za1Q4ZWRiWg`,youtubeTitleSv:`YouTube · Accountant Explains: The 8th Wonder – Compound Interest (engelska)`,youtubeUrlEn:`https://www.youtube.com/watch?v=za1Q4ZWRiWg`",
 );
 
 once(
@@ -174,7 +174,7 @@ const checks = [
   ["static map empty", s.includes("var In={};function Ln(e){return In[e]??null}")],
   ["ted-ed kept", s.includes("https://www.youtube.com/watch?v=p7HKvqRI_Bo")],
   ["compound en kept", s.includes("youtubeUrlEn:`https://www.youtube.com/watch?v=za1Q4ZWRiWg`")],
-  ["compound sv clip", s.includes("youtubeUrlSv:`https://www.youtube.com/watch?v=MvNGY5UzdF4`") && !s.includes("youtubeUrlSv:`https://www.youtube.com/watch?v=za1Q4ZWRiWg`")],
+  ["compound sv clip", s.includes("youtubeUrlSv:`https://www.youtube.com/watch?v=za1Q4ZWRiWg`") && !s.includes("MvNGY5UzdF4")],
   ["leverage sv clip", s.includes("youtubeUrlSv:`https://www.youtube.com/watch?v=oUAhA_BXsNE`,youtubeTitleSv:`YouTube · Hävstång och risk`")],
   ["leverage en kept", s.includes("youtubeUrlEn:`https://www.youtube.com/watch?v=Tiyystl8x40`,youtubeTitleEn:`YouTube · Order types: market, limit and stop`") && !s.includes("Risk basics")],
   ["own mp4 copy gone", !s.includes("vår egen lektionsvideo") && !s.includes("own lesson video (MP4)") && !s.includes("own lesson MP4") && !s.includes("med egen lektionsvideo")],

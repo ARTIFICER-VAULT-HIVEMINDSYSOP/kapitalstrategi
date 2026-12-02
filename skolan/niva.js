@@ -53,7 +53,7 @@ export function readAwardCount(storage) {
 
 export const LEVEL_NEXT = {
   1: "kopplingar mellan de två kurserna, begrepp som delreserv, inflation, likviditet, hävstång och stop-loss, och en fråga i två steg",
-  2: "hur ett signalkorts fält läses, en jämförelse av historiska exempel, en övning på simulerat underlag och följdfrågor",
+  2: "en jämförelse av historiska exempel, en övning på simulerat underlag och följdfrågor",
 };
 
 export function levelWhy(level, awards) {

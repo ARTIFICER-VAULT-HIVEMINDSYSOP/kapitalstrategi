@@ -1,4 +1,13 @@
 import { renderSignalCard } from "../signal-card.js";
+import { readAwardCount } from "../niva.js";
+
+function quizPassed() {
+  try {
+    return readAwardCount(localStorage) >= 1;
+  } catch {
+    return false;
+  }
+}
 
 const EXAMPLE = {
   example: true,
@@ -7,6 +16,12 @@ const EXAMPLE = {
   publishedTime: "saknas",
   method: "saknas",
   conflicts: "saknas",
+  instrument: "saknas",
+  priceAtPublication: "saknas",
+  direction: "saknas",
+  horizon: "saknas",
+  change: "saknas",
+  historyHref: "saknas",
   whyHref: "/skolan/varfor/",
   whyLabel: "Varför, i kursen",
   outcome: "saknas",
@@ -32,6 +47,14 @@ async function init() {
   const example = document.querySelector("#signal-example");
   if (example) example.append(renderSignalCard(EXAMPLE, { example: true }));
   if (!list) return;
+  if (!quizPassed()) {
+    list.replaceChildren();
+    const paragraph = document.createElement("p");
+    paragraph.className = "empty";
+    paragraph.textContent = "Signalerna öppnas när du har klarat kunskapstestet.";
+    list.append(paragraph);
+    return;
+  }
   try {
     const signals = await loadSignals();
     if (!signals.length) {
