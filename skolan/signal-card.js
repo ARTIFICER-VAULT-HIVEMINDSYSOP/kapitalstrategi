@@ -19,6 +19,24 @@ export function missing(value) {
   return text ? text : "saknas";
 }
 
+export const MAR_FIELDS = [
+  "producer",
+  "publishedDate",
+  "publishedTime",
+  "method",
+  "conflicts",
+  "instrument",
+  "priceAtPublication",
+  "direction",
+  "horizon",
+  "change",
+  "historyHref",
+];
+
+export function publishable(signal) {
+  return MAR_FIELDS.every((key) => missing(signal?.[key]) !== "saknas");
+}
+
 export function formatWhen(signal) {
   const date = signal?.publishedDate;
   const time = signal?.publishedTime;
@@ -75,6 +93,12 @@ export function renderSignalCard(signal, options = {}) {
   field(dl, "Datum och klockslag", formatWhen(signal));
   field(dl, "Metod", signal?.method);
   field(dl, "Intressekonflikter", signal?.conflicts);
+  field(dl, "Finansiellt instrument", signal?.instrument);
+  field(dl, "Pris och klockslag vid publicering", signal?.priceAtPublication);
+  field(dl, "Riktning eller kursmål", signal?.direction);
+  field(dl, "Tidshorisont", signal?.horizon);
+  field(dl, "Ändring mot tidigare rekommendation", signal?.change);
+  field(dl, "Rekommendationer senaste 12 månaderna", signal?.historyHref);
   article.append(dl);
 
   const why = document.createElement("p");

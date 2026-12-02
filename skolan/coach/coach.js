@@ -135,7 +135,7 @@ function twoStep(item, question) {
 }
 
 function signalBlock() {
-  return "Signalkortet läses så här, samma kort för alla: vem som tagit fram det, datum och klockslag, metod och intressekonflikter. I den publicerade listan är de fälten saknas. Övningen stannar på simulerat underlag. Ett utfall som saknas säger ingenting om framtiden, med risken att ett annat utfall är en förlust.";
+  return "Signalkortet läses så här, samma kort för alla: vem som tagit fram det, datum och klockslag, metod, intressekonflikter, finansiellt instrument, pris och klockslag vid publicering, riktning eller kursmål, tidshorisont, ändring mot tidigare rekommendation och länk till rekommendationerna de senaste 12 månaderna. I den publicerade listan är de fälten saknas. Övningen stannar på simulerat underlag. Ett utfall som saknas säger ingenting om framtiden, med risken att ett annat utfall är en förlust.";
 }
 
 function comparisonBlock() {
@@ -220,7 +220,7 @@ function conceptOf(text) {
     { re: /likviditet/, lessonId: "bank-05-delreservsystemet", min: 2 },
     { re: /hävstång|havstang/, min: 2, kind: "havstang" },
     { re: /stop-?loss|stop loss/, min: 2, kind: "stoploss" },
-    { re: /signalkort/, lessonId: "bank-08-sa-hanger-det-ihop", min: 3, kind: "signal" },
+    { re: /signalkort/, lessonId: "bank-08-sa-hanger-det-ihop", min: 1, kind: "signal" },
     { re: /jämför|jamfor|historiska exempel/, lessonId: "bank-01-riksbanken-1668", min: 3, kind: "compare" },
   ];
   return rows.find((row) => row.re.test(value)) || null;
